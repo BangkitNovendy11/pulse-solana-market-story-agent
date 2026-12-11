@@ -1,0 +1,408 @@
+{
+  "generated_at": "2026-12-11T05:30:56.278685+00:00",
+  "project": "PULSE \u2014 Solana Market Data-Story Agent",
+  "market": {
+    "total_mcap_usd": 1737627732526.0728,
+    "mcap_change_24h": -5.91159342478477,
+    "btc_dominance": 54.056224478335565,
+    "regime": "risk-off"
+  },
+  "breadth": {
+    "n": 50,
+    "up": 10,
+    "down": 38,
+    "pct_up": 20.0,
+    "median_24h": -0.17437,
+    "label": "broad weakness"
+  },
+  "sol_vs_market": {
+    "sol_24h": -5.04486,
+    "market_24h": -5.91159342478477,
+    "diff": 0.86673342478477,
+    "label": "moving with the market"
+  },
+  "gainers": [
+    {
+      "id": "woo-network",
+      "name": "WOO",
+      "symbol": "woo",
+      "current_price": 0.01457141,
+      "price_change_percentage_24h": 44.10761,
+      "price_change_percentage_7d_in_currency": 71.4177,
+      "total_volume": 30470339,
+      "market_cap": 26987156,
+      "quality": "volume-backed",
+      "vol_ratio": 1.129068175987125
+    },
+    {
+      "id": "portal-2",
+      "name": "Portal",
+      "symbol": "portal",
+      "current_price": 0.02213315,
+      "price_change_percentage_24h": 22.76597,
+      "price_change_percentage_7d_in_currency": 85.4577,
+      "total_volume": 20607102,
+      "market_cap": 19755168,
+      "quality": "volume-backed",
+      "vol_ratio": 1.0431246142781474
+    },
+    {
+      "id": "jelly-my-jelly",
+      "name": "Jelly-My-Jelly",
+      "symbol": "jellyjelly",
+      "current_price": 0.054544,
+      "price_change_percentage_24h": 18.01216,
+      "price_change_percentage_7d_in_currency": 45.7613,
+      "total_volume": 6689707,
+      "market_cap": 54561793,
+      "quality": "volume-backed",
+      "vol_ratio": 0.12260790256654505
+    },
+    {
+      "id": "fight-2",
+      "name": "FIGHT",
+      "symbol": "fight",
+      "current_price": 0.03159462,
+      "price_change_percentage_24h": 15.88042,
+      "price_change_percentage_7d_in_currency": 59.2795,
+      "total_volume": 26204261,
+      "market_cap": 64768438,
+      "quality": "volume-backed",
+      "vol_ratio": 0.40458380361125895
+    },
+    {
+      "id": "apecoin",
+      "name": "ApeCoin",
+      "symbol": "ape",
+      "current_price": 0.050182,
+      "price_change_percentage_24h": 8.56058,
+      "price_change_percentage_7d_in_currency": -2.2224,
+      "total_volume": 54325357,
+      "market_cap": 50150333,
+      "quality": "volume-backed",
+      "vol_ratio": 1.083250175028748
+    }
+  ],
+  "losers": [
+    {
+      "id": "infinity-gaming",
+      "name": "Infinity Gaming",
+      "symbol": "$inf8",
+      "current_price": 0.089943,
+      "price_change_percentage_24h": -66.83512,
+      "price_change_percentage_7d_in_currency": -61.6382,
+      "total_volume": 12230.99,
+      "market_cap": 17988461,
+      "quality": "thin volume",
+      "vol_ratio": 0.0006799353207592356
+    },
+    {
+      "id": "super-inu-2",
+      "name": "Super Inu",
+      "symbol": "si",
+      "current_price": 0.01344236,
+      "price_change_percentage_24h": -18.37818,
+      "price_change_percentage_7d_in_currency": -24.2722,
+      "total_volume": 1611433,
+      "market_cap": 13318787,
+      "quality": "volume-backed",
+      "vol_ratio": 0.12098947148865734
+    },
+    {
+      "id": "chip-2",
+      "name": "USD.AI",
+      "symbol": "chip",
+      "current_price": 0.01789204,
+      "price_change_percentage_24h": -17.89198,
+      "price_change_percentage_7d_in_currency": -29.8638,
+      "total_volume": 10423670,
+      "market_cap": 35800777,
+      "quality": "volume-backed",
+      "vol_ratio": 0.29115764722089693
+    },
+    {
+      "id": "stonk-3",
+      "name": "STONK",
+      "symbol": "stonk",
+      "current_price": 0.056133,
+      "price_change_percentage_24h": -12.57172,
+      "price_change_percentage_7d_in_currency": 6.1524,
+      "total_volume": 2919992,
+      "market_cap": 42542707,
+      "quality": "moderate volume",
+      "vol_ratio": 0.06863672309333771
+    },
+    {
+      "id": "world-liberty-financial",
+      "name": "World Liberty Financial",
+      "symbol": "wlfi",
+      "current_price": 0.00658088,
+      "price_change_percentage_24h": -11.72626,
+      "price_change_percentage_7d_in_currency": -40.6061,
+      "total_volume": 29837242,
+      "market_cap": 175569536,
+      "quality": "volume-backed",
+      "vol_ratio": 0.16994543973733575
+    }
+  ],
+  "trending": [
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "rank": 1,
+      "price_btc": 0.9998026503298169
+    },
+    {
+      "id": "bitway",
+      "name": "Bitway",
+      "symbol": "BTW",
+      "rank": 28,
+      "price_btc": 7.583291709218843e-05
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "symbol": "SOL",
+      "rank": 7,
+      "price_btc": 0.0012377329613739412
+    },
+    {
+      "id": "pudgy-penguins",
+      "name": "Pudgy Penguins",
+      "symbol": "PENGU",
+      "rank": 142,
+      "price_btc": 6.900781646831542e-08
+    },
+    {
+      "id": "world-liberty-financial",
+      "name": "World Liberty Financial",
+      "symbol": "WLFI",
+      "rank": 152,
+      "price_btc": 1.4075349522745843e-07
+    },
+    {
+      "id": "starknet",
+      "name": "Starknet",
+      "symbol": "STRK",
+      "rank": 107,
+      "price_btc": 9.147348993060703e-07
+    },
+    {
+      "id": "polkadot",
+      "name": "Polkadot",
+      "symbol": "DOT",
+      "rank": 65,
+      "price_btc": 1.1416437116641152e-05
+    }
+  ],
+  "rotation": [
+    {
+      "id": "gaming",
+      "label": "Gaming",
+      "market_cap": 2447498658.4883,
+      "change_24h": -1.941740229992182,
+      "top_3": [
+        "beam-2",
+        "geodnet",
+        "floki"
+      ]
+    },
+    {
+      "id": "meme-token",
+      "label": "Meme",
+      "market_cap": 17142650762.003538,
+      "change_24h": -2.035229941292004,
+      "top_3": [
+        "dogecoin",
+        "shiba-inu",
+        "pepe"
+      ]
+    },
+    {
+      "id": "decentralized-finance-defi",
+      "label": "DeFi",
+      "market_cap": 48207106566.755615,
+      "change_24h": -2.080094455370612,
+      "top_3": [
+        "hyperliquid",
+        "staked-ether",
+        "wrapped-steth"
+      ]
+    },
+    {
+      "id": "real-world-assets-rwa",
+      "label": "RWA",
+      "market_cap": 67328341231.19148,
+      "change_24h": -2.417679437229464,
+      "top_3": [
+        "figure-heloc",
+        "chainlink",
+        "stellar"
+      ]
+    },
+    {
+      "id": "solana-meme-coins",
+      "label": "Solana Meme",
+      "market_cap": 1636632641.702143,
+      "change_24h": -3.0871430157701534,
+      "top_3": [
+        "official-trump",
+        "pudgy-penguins",
+        "bonk"
+      ]
+    },
+    {
+      "id": "depin",
+      "label": "DePIN",
+      "market_cap": 6282021378.639014,
+      "change_24h": -3.266241186319401,
+      "top_3": [
+        "bittensor",
+        "render-token",
+        "beldex"
+      ]
+    },
+    {
+      "id": "layer-1",
+      "label": "Layer 1",
+      "market_cap": 1367201098411.1777,
+      "change_24h": -3.8969236172352484,
+      "top_3": [
+        "bitcoin",
+        "ethereum",
+        "binancecoin"
+      ]
+    },
+    {
+      "id": "artificial-intelligence",
+      "label": "AI",
+      "market_cap": 14845760677.515724,
+      "change_24h": -4.028031806734548,
+      "top_3": [
+        "near",
+        "bittensor",
+        "pieverse"
+      ]
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "woo-network",
+      "symbol": "woo",
+      "name": "WOO",
+      "image": "https://coin-images.coingecko.com/coins/images/12921/large/WOO_token_transparent_200x200.png?1792544663",
+      "current_price": 0.01457141,
+      "market_cap": 26987156,
+      "market_cap_rank": 557,
+      "fully_diluted_valuation": 26987156,
+      "total_volume": 30470339,
+      "high_24h": 0.01543675,
+      "low_24h": 0.00991575,
+      "price_change_24h": 0.00450013,
+      "price_change_percentage_24h": 44.10761,
+      "market_cap_change_24h": 8290902,
+      "market_cap_change_percentage_24h": 44.34526,
+      "circulating_supply": 1856392804.48431,
+      "total_supply": 1856392804.48431,
+      "max_supply": 3000000000.0,
+      "ath": 1.78,
+      "ath_change_percentage": -99.1806,
+      "ath_date": "2021-11-15T05:44:18.000Z",
+      "atl": 0.00638618,
+      "atl_change_percentage": 128.17108,
+      "atl_date": "2026-12-05T13:09:20.000Z",
+      "roi": null,
+      "last_updated": "2026-12-11T05:30:56.000Z",
+      "price_change_percentage_24h_in_currency": 44.10761,
+      "price_change_percentage_7d_in_currency": 71.4177,
+      "platforms": {
+        "ethereum": "0x4691937a7508860f876c9c0a2a617e7d9e945d4b",
+        "fantom": "0x6626c47c00f1d87902fc13eecfac3ed06d5e8d8a",
+        "mantle": "0xf3df0a31ec5ea438150987805e841f960b9471b6",
+        "solana": "Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX",
+        "near-protocol": "4691937a7508860f876c9c0a2a617e7d9e945d4b.factory.bridge.near",
+        "polygon-pos": "0x1b815d120b3ef02039ee11dc2d33de7aa4a8c603",
+        "binance-smart-chain": "0x4691937a7508860f876c9c0a2a617e7d9e945d4b",
+        "arbitrum-one": "0xcafcd85d8ca7ad1e1c6f82f651fa15e33aefd07b",
+        "avalanche": "0xabc9547b534519ff73921b1fba6e672b5f58d083",
+        "base": "0xf3df0a31ec5ea438150987805e841f960b9471b6",
+        "linea": "0xf3df0a31ec5ea438150987805e841f960b9471b6",
+        "zksync": "0x9e22d758629761fc5708c171d06c2fabb60b5159"
+      },
+      "chart_7d": {
+        "low": 0.006438888004355984,
+        "high": 0.014545530205418968
+      },
+      "mint": "Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX",
+      "onchain": {
+        "mint_info": {
+          "decimals": 9,
+          "mint_authority": "7GjWQNVEKAekGX5fwJcJaGbBXr49sFdfZ6DMZbg88PUW",
+          "freeze_authority": "7GjWQNVEKAekGX5fwJcJaGbBXr49sFdfZ6DMZbg88PUW",
+          "is_initialized": true,
+          "slot": 480085639
+        },
+        "supply_onchain": 2561174.418662963
+      }
+    },
+    {
+      "id": "portal-2",
+      "symbol": "portal",
+      "name": "Portal",
+      "image": "https://coin-images.coingecko.com/coins/images/35436/large/portal.jpeg?1708590254",
+      "current_price": 0.02213315,
+      "market_cap": 19755168,
+      "market_cap_rank": 697,
+      "fully_diluted_valuation": 22170716,
+      "total_volume": 20607102,
+      "high_24h": 0.02123803,
+      "low_24h": 0.01719797,
+      "price_change_24h": 0.00403414,
+      "price_change_percentage_24h": 22.76597,
+      "market_cap_change_24h": 3628078,
+      "market_cap_change_percentage_24h": 22.4968,
+      "circulating_supply": 891047806.1636951,
+      "total_supply": 1000000000.0,
+      "max_supply": 1000000000.0,
+      "ath": 3.36,
+      "ath_change_percentage": -99.34108,
+      "ath_date": "2024-02-29T02:05:01.000Z",
+      "atl": 0.00735009,
+      "atl_change_percentage": 201.12777,
+      "atl_date": "2026-05-29T07:46:30.000Z",
+      "roi": null,
+      "last_updated": "2026-12-11T05:30:56.000Z",
+      "price_change_percentage_24h_in_currency": 22.76597,
+      "price_change_percentage_7d_in_currency": 85.4577,
+      "platforms": {
+        "ethereum": "0x1bbe973bef3a977fc51cbed703e8ffdefe001fed",
+        "base": "0x0ffebc403f2d3dd9ea5501ca03916e98967acb2d",
+        "solana": "FMQjDvT1GztVxdvYgMBEde4L54fftFGx9m5GmbqeJGM5"
+      },
+      "chart_7d": {
+        "low": 0.008154839447014815,
+        "high": 0.022153056453277937
+      },
+      "mint": "FMQjDvT1GztVxdvYgMBEde4L54fftFGx9m5GmbqeJGM5",
+      "onchain": {
+        "mint_info": {
+          "decimals": 9,
+          "mint_authority": "9TYsCtMbU65EdD883WxQ4eNqYZ3VxVKsiLRuMb6PddJa",
+          "freeze_authority": null,
+          "is_initialized": true,
+          "slot": 480085739
+        },
+        "supply_onchain": 879426.189824205
+      }
+    }
+  ],
+  "takeaways": [
+    "Market is risk-off: total crypto market cap $1,737.63B (-5.9% in 24h), Bitcoin dominance 54.1%.",
+    "Solana breadth is broad weakness: 10 of the top 50 Solana-ecosystem coins are up in 24h (median -0.2%).",
+    "SOL is moving with the market: -5.0% in 24h vs -5.9% for the whole market (+0.9 pts).",
+    "Top gainer WOO (WOO) is up +44.1% on volume-backed \u2014 the move has real trading behind it.",
+    "Narrative rotation: Gaming leads Solana narratives (-1.9% market-cap change in 24h) while AI trails (-4.0%).",
+    "Attention is on: Bitcoin (BTC), Bitway (BTW), Solana (SOL) \u2014 the most-searched coins today."
+  ]
+}
