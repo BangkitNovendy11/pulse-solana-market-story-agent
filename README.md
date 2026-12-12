@@ -78,7 +78,8 @@ python3 agent.py --out my-reports
 ```
 
 No API key required. Reports land in `reports/` as Markdown (+ a JSON
-summary next to each report). One run takes ~35 seconds.
+summary next to each report). One run takes ~35 seconds on the public
+tier, ~10 seconds with an Analyst key (higher rate limits, less spacing).
 
 ## How CoinGecko API is used
 
@@ -93,19 +94,39 @@ CoinGecko data is the core of the product — the story cannot exist without it:
 | `GET /coins/{id}` | Spotlight detail: supply, platforms (Solana mint address) |
 | `GET /coins/{id}/market_chart?days=7` | Spotlight 7-day range: reversal vs continuation |
 
+With an Analyst/Pro key (`COINGECKO_API_KEY=CG-...`) PULSE routes to
+`pro-api.coingecko.com` and adds an **Analyst lens** section:
+
+| Call | What it powers |
+|---|---|
+| `GET /coins/top_gainers_losers` | Whole-market extremes — Solana's movers benchmarked against the market's (median top-30 gainer, how many Solana coins made the global list) |
+| `GET /global/market_cap_chart?days=7` | 7-day total-market-cap trend: does today extend or fight the week? |
+| `GET /derivatives` | SOL perpetual open interest + funding (which side leverage is paying) |
+| `GET /coins/{id}/market_chart?days=30` | Spotlight 30-day range position, not just 7-day |
+
 Two things worth knowing:
 
-- **`/coins/top_gainers_losers` is PRO-only.** PULSE computes gainers/losers
-  itself by sorting the markets snapshot — that client-side computation is
-  part of the insight, not a workaround to hide.
+- **`/coins/top_gainers_losers` is PRO-only.** On the public tier PULSE
+  computes gainers/losers itself by sorting the markets snapshot — that
+  client-side computation is part of the insight, not a workaround to
+  hide. With an Analyst key it still computes Solana's movers itself,
+  then benchmarks them against the whole-market list.
+- **A Pro key on the public host is rejected** (HTTP 400, error 10010),
+  so the client picks the base URL from the key type (`CG-...` →
+  `pro-api.coingecko.com`). Every Analyst call degrades to "section
+  omitted" on lower tiers — the report never crashes for lack of a key.
+- **`/derivatives` mixes funding units across venues** (some report a
+  fraction, some percent). PULSE excludes unit-suspect venues
+  (|rate| > 0.2%/interval) from the funding read instead of blending
+  them into a fake number.
 - **The `solana-ecosystem` category carries no market-cap data** in
   `/coins/categories` (it returns `null`), so the Solana-flavoured narrative
   is tracked via `solana-meme-coins` instead, which does.
 
-Calls are spaced ≥2s apart with exponential backoff on HTTP 429, so the free
-public tier stays inside its limits. An optional `COINGECKO_API_KEY`
-(Demo or Pro key) raises the limits — see `.env.example`. **Never commit a
-real key.**
+Calls are spaced ≥2s apart on the public tier (0.25s on Analyst) with
+exponential backoff on HTTP 429. An optional `COINGECKO_API_KEY`
+(Demo or Pro/Analyst key) raises the limits — see `.env.example`.
+**Never commit a real key.**
 
 Data attribution: every figure in a report links to its CoinGecko coin page,
 per the [CoinGecko attribution guide](https://brand.coingecko.com).
@@ -169,7 +190,7 @@ report, then the report itself.
 agent.py                  CLI entry point
 pulse/
   agent.py                orchestration: plan -> gather -> analyze -> cross-check -> write
-  coingecko.py            CoinGecko client (rate-limit aware, public tier)
+  coingecko.py            CoinGecko client (tier-aware: public/Demo/Analyst)
   solana.py               Solana RPC client (read-only)
   story.py                insight engine: fixed, documented rules
   report.py               report builder (every figure sourced)
@@ -182,6 +203,7 @@ demo/                     demo video + frame generator
 
 ```bash
 python3 tests/test_smoke.py   # live end-to-end run, ~35s
+python3 tests/test_tier.py    # offline: tier routing + Analyst math
 ```
 
 ## License

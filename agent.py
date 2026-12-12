@@ -5,8 +5,10 @@ Usage:
     python3 agent.py              # generate today's Solana pulse report
     python3 agent.py --out dir    # write reports to another directory
 
-No API key required (CoinGecko public tier). Read-only: no wallet, no
-transactions, no keys. Reports land in reports/ as Markdown + JSON.
+No API key required (CoinGecko public tier); set COINGECKO_API_KEY to a
+Pro/Analyst key (CG-...) to unlock the Analyst lens (whole-market movers,
+7-day regime trend, SOL derivatives). Read-only: no wallet, no
+transactions. Reports land in reports/ as Markdown + JSON.
 """
 import argparse
 import os
