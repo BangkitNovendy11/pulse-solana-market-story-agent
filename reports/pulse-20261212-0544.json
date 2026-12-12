@@ -1,0 +1,451 @@
+{
+  "generated_at": "2026-12-12T05:44:33.829227+00:00",
+  "project": "PULSE \u2014 Solana Market Data-Story Agent",
+  "market": {
+    "total_mcap_usd": 1759699074449.2473,
+    "mcap_change_24h": -1.5656901836978012,
+    "btc_dominance": 54.302591455766056,
+    "regime": "mixed / range-bound"
+  },
+  "breadth": {
+    "n": 50,
+    "up": 36,
+    "down": 12,
+    "pct_up": 72.0,
+    "median_24h": 0.03305,
+    "label": "broad strength"
+  },
+  "sol_vs_market": {
+    "sol_24h": 0.65082,
+    "market_24h": -1.5656901836978012,
+    "diff": 2.2165101836978014,
+    "label": "outperforming the market"
+  },
+  "gainers": [
+    {
+      "id": "infinity-gaming",
+      "name": "Infinity Gaming",
+      "symbol": "$inf8",
+      "current_price": 0.218683,
+      "price_change_percentage_24h": 143.13167,
+      "price_change_percentage_7d_in_currency": -16.0335,
+      "total_volume": 131273,
+      "market_cap": 43736431,
+      "quality": "thin volume",
+      "vol_ratio": 0.0030014566117660584
+    },
+    {
+      "id": "silencio",
+      "name": "Silencio",
+      "symbol": "slc",
+      "current_price": 0.00049251,
+      "price_change_percentage_24h": 12.42707,
+      "price_change_percentage_7d_in_currency": 46.0876,
+      "total_volume": 539944,
+      "market_cap": 18140365,
+      "quality": "moderate volume",
+      "vol_ratio": 0.029764781469391603
+    },
+    {
+      "id": "kled-ai",
+      "name": "Kled AI",
+      "symbol": "kled",
+      "current_price": 0.0128002,
+      "price_change_percentage_24h": 12.05261,
+      "price_change_percentage_7d_in_currency": 29.0755,
+      "total_volume": 558899,
+      "market_cap": 12799500,
+      "quality": "moderate volume",
+      "vol_ratio": 0.043665690066018205
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "symbol": "grass",
+      "current_price": 0.332457,
+      "price_change_percentage_24h": 11.08183,
+      "price_change_percentage_7d_in_currency": 33.8982,
+      "total_volume": 18076522,
+      "market_cap": 243964589,
+      "quality": "moderate volume",
+      "vol_ratio": 0.07409485972572848
+    },
+    {
+      "id": "super-inu-2",
+      "name": "Super Inu",
+      "symbol": "si",
+      "current_price": 0.01485313,
+      "price_change_percentage_24h": 10.0414,
+      "price_change_percentage_7d_in_currency": 0.1134,
+      "total_volume": 3133391,
+      "market_cap": 14759853,
+      "quality": "volume-backed",
+      "vol_ratio": 0.21229147742867086
+    }
+  ],
+  "losers": [
+    {
+      "id": "portal-2",
+      "name": "Portal",
+      "symbol": "portal",
+      "current_price": 0.01881625,
+      "price_change_percentage_24h": -20.707,
+      "price_change_percentage_7d_in_currency": 123.2265,
+      "total_volume": 25605358,
+      "market_cap": 16778985,
+      "quality": "volume-backed",
+      "vol_ratio": 1.5260373616163314
+    },
+    {
+      "id": "woo-network",
+      "name": "WOO",
+      "symbol": "woo",
+      "current_price": 0.01239556,
+      "price_change_percentage_24h": -18.76345,
+      "price_change_percentage_7d_in_currency": 75.0335,
+      "total_volume": 31857961,
+      "market_cap": 23007585,
+      "quality": "volume-backed",
+      "vol_ratio": 1.3846720983536516
+    },
+    {
+      "id": "bless-2",
+      "name": "Bless",
+      "symbol": "bless",
+      "current_price": 0.01295579,
+      "price_change_percentage_24h": -13.44365,
+      "price_change_percentage_7d_in_currency": 17.9512,
+      "total_volume": 4660166,
+      "market_cap": 23860555,
+      "quality": "volume-backed",
+      "vol_ratio": 0.19530836562686826
+    },
+    {
+      "id": "zetachain",
+      "name": "ZetaChain",
+      "symbol": "zeta",
+      "current_price": 0.02657697,
+      "price_change_percentage_24h": -9.16673,
+      "price_change_percentage_7d_in_currency": 23.3577,
+      "total_volume": 81929732,
+      "market_cap": 46589887,
+      "quality": "volume-backed",
+      "vol_ratio": 1.7585303866480724
+    },
+    {
+      "id": "securitize-corp",
+      "name": "Securitize",
+      "symbol": "secz",
+      "current_price": 4.88,
+      "price_change_percentage_24h": -8.69972,
+      "price_change_percentage_7d_in_currency": -14.2355,
+      "total_volume": 0.0,
+      "market_cap": 19604521,
+      "quality": "unknown volume",
+      "vol_ratio": null
+    }
+  ],
+  "trending": [
+    {
+      "id": "pudgy-penguins",
+      "name": "Pudgy Penguins",
+      "symbol": "PENGU",
+      "rank": 139,
+      "price_btc": 6.86071328261557e-08
+    },
+    {
+      "id": "avalanche-2",
+      "name": "Avalanche",
+      "symbol": "AVAX",
+      "rank": 29,
+      "price_btc": 0.00012397228483545654
+    },
+    {
+      "id": "near",
+      "name": "NEAR Protocol",
+      "symbol": "NEAR",
+      "rank": 23,
+      "price_btc": 5.4280623623805464e-05
+    },
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "rank": 1,
+      "price_btc": 0.9999656830020213
+    },
+    {
+      "id": "starknet",
+      "name": "Starknet",
+      "symbol": "STRK",
+      "rank": 112,
+      "price_btc": 8.364703158009328e-07
+    },
+    {
+      "id": "evaa-protocol",
+      "name": "EVAA Protocol",
+      "symbol": "EVAA",
+      "rank": 885,
+      "price_btc": 1.5766404292660647e-05
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "symbol": "SOL",
+      "rank": 7,
+      "price_btc": 0.0012213631248631936
+    }
+  ],
+  "rotation": [
+    {
+      "id": "decentralized-finance-defi",
+      "label": "DeFi",
+      "market_cap": 49367402055.415085,
+      "change_24h": 2.9733540634875393,
+      "top_3": [
+        "hyperliquid",
+        "staked-ether",
+        "wrapped-steth"
+      ]
+    },
+    {
+      "id": "real-world-assets-rwa",
+      "label": "RWA",
+      "market_cap": 69278603387.13724,
+      "change_24h": 2.918362833396661,
+      "top_3": [
+        "figure-heloc",
+        "chainlink",
+        "stellar"
+      ]
+    },
+    {
+      "id": "solana-meme-coins",
+      "label": "Solana Meme",
+      "market_cap": 1662145856.8567376,
+      "change_24h": 2.4720773809429186,
+      "top_3": [
+        "official-trump",
+        "pudgy-penguins",
+        "bonk"
+      ]
+    },
+    {
+      "id": "depin",
+      "label": "DePIN",
+      "market_cap": 6397847719.140108,
+      "change_24h": 2.0460768892852146,
+      "top_3": [
+        "bittensor",
+        "render-token",
+        "beldex"
+      ]
+    },
+    {
+      "id": "layer-1",
+      "label": "Layer 1",
+      "market_cap": 1387309362934.103,
+      "change_24h": 1.7002183118219918,
+      "top_3": [
+        "bitcoin",
+        "ethereum",
+        "binancecoin"
+      ]
+    },
+    {
+      "id": "meme-token",
+      "label": "Meme",
+      "market_cap": 17263661886.20082,
+      "change_24h": 1.3994221139163332,
+      "top_3": [
+        "dogecoin",
+        "shiba-inu",
+        "pepe"
+      ]
+    },
+    {
+      "id": "artificial-intelligence",
+      "label": "AI",
+      "market_cap": 14997483367.000675,
+      "change_24h": 1.2938043311381233,
+      "top_3": [
+        "near",
+        "bittensor",
+        "pieverse"
+      ]
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming",
+      "market_cap": 2466079551.8435736,
+      "change_24h": 0.8945158432418227,
+      "top_3": [
+        "beam-2",
+        "geodnet",
+        "floki"
+      ]
+    }
+  ],
+  "data_tier": "pro",
+  "market_trend_7d": {
+    "start_usd": 1750430110515.267,
+    "end_usd": 1796705845812.569,
+    "change_7d": 2.6436779748767014,
+    "label": "climbing"
+  },
+  "global_movers": {
+    "top_gainer": {
+      "id": "temo",
+      "symbol": "temo",
+      "name": "Temo",
+      "image": "https://coin-images.coingecko.com/coins/images/102179482/original/logo.jpg?1791932129",
+      "market_cap_rank": 741,
+      "usd": 0.017989595519450095,
+      "usd_24h_vol": 2482469.9896090925,
+      "usd_24h_change": 1037.3840737580363
+    },
+    "top_loser": {
+      "id": "wojak-8",
+      "symbol": "wojak",
+      "name": "wojak",
+      "image": "https://coin-images.coingecko.com/coins/images/102180396/original/f14_6-yP_400x400.png?1795407773",
+      "market_cap_rank": 882,
+      "usd": 0.013612406582386593,
+      "usd_24h_vol": 2999253.083759807,
+      "usd_24h_change": -48.80529985571095
+    },
+    "median_top30_gainer_change": 19.6727972336882,
+    "solana_coins_in_global_top_gainers": 3,
+    "solana_top_gainer_change": 143.13167
+  },
+  "sol_derivatives": {
+    "venues": 9,
+    "funding_venues": 5,
+    "open_interest_usd": 2011481483.52,
+    "funding_rate": -9.672227873648943e-05,
+    "funding_annualized_pct": -10.591089521645591,
+    "label": "funding near neutral"
+  },
+  "spotlights": [
+    {
+      "id": "infinity-gaming",
+      "symbol": "$inf8",
+      "name": "Infinity Gaming",
+      "image": "https://coin-images.coingecko.com/coins/images/102178832/large/_INF8_LOGO.png?1790443604",
+      "current_price": 0.218683,
+      "market_cap": 43736431,
+      "market_cap_rank": 409,
+      "fully_diluted_valuation": 54670555,
+      "total_volume": 131273,
+      "high_24h": 0.22015,
+      "low_24h": 0.089935,
+      "price_change_24h": 0.128739,
+      "price_change_percentage_24h": 143.13167,
+      "market_cap_change_24h": 25747565,
+      "market_cap_change_percentage_24h": 143.13056,
+      "circulating_supply": 199999719.44160566,
+      "total_supply": 249999719.44160566,
+      "max_supply": 250000000.0,
+      "ath": 0.280831,
+      "ath_change_percentage": -22.13,
+      "ath_date": "2026-12-01T12:01:00.000Z",
+      "atl": 0.089934,
+      "atl_change_percentage": 143.15959,
+      "atl_date": "2026-12-10T22:53:20.000Z",
+      "roi": null,
+      "last_updated": "2026-12-12T05:43:55.000Z",
+      "price_change_percentage_24h_in_currency": 143.13167,
+      "price_change_percentage_7d_in_currency": -16.0335,
+      "platforms": {
+        "solana": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL"
+      },
+      "chart_7d": {
+        "low": 0.08993647754049083,
+        "high": 0.27192933430111826
+      },
+      "chart_30d": {
+        "low": 0.08993647754049083,
+        "high": 0.2800344929753995,
+        "position_pct": 67.72638954960219
+      },
+      "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+      "onchain": {
+        "mint_info": {
+          "decimals": 9,
+          "mint_authority": null,
+          "freeze_authority": "DZhu3icY3Jt6KD9mG28dpj4uG2p2HghoEJSd13siqPZT",
+          "is_initialized": true,
+          "slot": 480492195
+        },
+        "supply_onchain": 249999719.44160566
+      }
+    },
+    {
+      "id": "silencio",
+      "symbol": "slc",
+      "name": "Silencio",
+      "image": "https://coin-images.coingecko.com/coins/images/53710/large/Logo_Silencio_black_128x128_%281%29.png?1758264368",
+      "current_price": 0.00049251,
+      "market_cap": 18140365,
+      "market_cap_rank": 734,
+      "fully_diluted_valuation": 48393433,
+      "total_volume": 539944,
+      "high_24h": 0.00049631,
+      "low_24h": 0.00042479,
+      "price_change_24h": 5.444e-05,
+      "price_change_percentage_24h": 12.42707,
+      "market_cap_change_24h": 2261445,
+      "market_cap_change_percentage_24h": 14.2418,
+      "circulating_supply": 36830679657.87,
+      "total_supply": 98253976043.41,
+      "max_supply": 100000000000.0,
+      "ath": 0.00061185,
+      "ath_change_percentage": -19.50541,
+      "ath_date": "2025-02-02T12:41:09.000Z",
+      "atl": 2.367e-05,
+      "atl_change_percentage": 1980.78355,
+      "atl_date": "2026-07-20T14:19:50.000Z",
+      "roi": null,
+      "last_updated": "2026-12-12T05:43:55.000Z",
+      "price_change_percentage_24h_in_currency": 12.42707,
+      "price_change_percentage_7d_in_currency": 46.0876,
+      "platforms": {
+        "peaq": "0x5c3126bfb9a68a7021d461230127470b3824886b",
+        "base": "0x6bd83abc39391af1e24826e90237c4bd3468b5d2",
+        "ethereum": "0x7fa16ced60019ade15edd0cdb03d689d557b6d1e",
+        "solana": "6aqQf9dsYAUwyW3jRawBBxZ1oy8ehmBYb519MhjV2eab"
+      },
+      "chart_7d": {
+        "low": 0.00033888796830429857,
+        "high": 0.0004925164806833499
+      },
+      "chart_30d": {
+        "low": 0.0002806963067338709,
+        "high": 0.0004925164806833499,
+        "position_pct": 99.99694047869518
+      },
+      "mint": "6aqQf9dsYAUwyW3jRawBBxZ1oy8ehmBYb519MhjV2eab",
+      "onchain": {
+        "mint_info": {
+          "decimals": 6,
+          "mint_authority": "Af2D8Pq8eiSKR7WQqdoK1cL9vzpXHz2vA6qqYujHVU4A",
+          "freeze_authority": null,
+          "is_initialized": true,
+          "slot": 480492201
+        },
+        "supply_onchain": 4624022953.57027
+      }
+    }
+  ],
+  "takeaways": [
+    "Market is mixed / range-bound: total crypto market cap $1,759.70B (-1.6% in 24h), Bitcoin dominance 54.3%.",
+    "Solana breadth is broad strength: 36 of the top 50 Solana-ecosystem coins are up in 24h (median +0.0%).",
+    "SOL is outperforming the market: +0.7% in 24h vs -1.6% for the whole market (+2.2 pts).",
+    "Caution: today's biggest gainer(s) $INF8 (+143.1%) moved on thin volume (24h volume < 2% of market cap) \u2014 big % moves with almost no trading behind them.",
+    "Narrative rotation: DeFi leads Solana narratives (+3.0% market-cap change in 24h) while Gaming trails (+0.9%).",
+    "7-day context (Analyst): total market cap is climbing over the week (+2.6% in 7d) \u2014 today pushes against that trend.",
+    "Whole-market extremes (Analyst): top gainer Temo (TEMO, rank #741) +1037.4% in 24h; median top-30 gainer +19.7%. 3 Solana-ecosystem coin(s) made the global top-gainers list.",
+    "SOL leverage (Analyst): open interest $2.01B across 9 perp venues, funding -0.0097% per interval (-10.6% annualized) \u2014 funding near neutral.",
+    "Attention is on: Pudgy Penguins (PENGU), Avalanche (AVAX), NEAR Protocol (NEAR) \u2014 the most-searched coins today."
+  ]
+}
