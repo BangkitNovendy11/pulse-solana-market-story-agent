@@ -183,6 +183,16 @@ def build_report(story, generated_at=None):
                 f"7-day range: low ${ch['low']:,.4g}, high ${ch['high']:,.4g} "
                 f"— {'today extends a 7-day climb' if (s.get('price_change_percentage_7d_in_currency') or 0) > 0 else 'today bounces off a 7-day slide'}."
             )
+        if s.get("chart_30d"):
+            c30 = s["chart_30d"]
+            pos = c30.get("position_pct")
+            lines.append(
+                f"30-day range (Analyst): low ${c30['low']:,.4g}, high "
+                f"${c30['high']:,.4g}"
+                + (f" — price sits at {pos:.0f}% of that range"
+                   f"{' (near the top: chasing strength)' if pos >= 80 else ' (near the bottom: bounce territory)' if pos <= 20 else ''}."
+                   if pos is not None else ".")
+            )
         oc = s.get("onchain")
         if oc and oc.get("mint_info"):
             mi = oc["mint_info"]
@@ -224,8 +234,61 @@ def build_report(story, generated_at=None):
             )
         lines.append("")
 
+    # ---- Analyst lens (Pro-only, only when the data came back) -------
+    trend = story.get("market_trend_7d")
+    gm = story.get("global_movers")
+    sd = story.get("sol_derivatives")
+    if trend or gm or sd:
+        lines.append("## 7. Analyst lens — the wider market behind the story")
+        lines.append("")
+        if trend:
+            lines.append(
+                f"**7-day regime trend:** total market cap (daily points) "
+                f"{fmt_usd(trend['start_usd'])} -> "
+                f"{fmt_usd(trend['end_usd'])} "
+                f"({fmt_pct(trend['change_7d'])} in 7d) — the market is "
+                f"{trend['label']} this week, so today's "
+                f"{fmt_pct(m['mcap_change_24h'])} "
+                f"{'extends' if (trend['change_7d'] >= 0) == ((m['mcap_change_24h'] or 0) >= 0) else 'pushes against'} "
+                f"the weekly trend, not just a one-day blip."
+            )
+            lines.append("")
+        if gm:
+            lines.append(
+                "**Whole-market extremes vs Solana:** the global top "
+                "gainers list is dominated by small caps — "
+                + (f"today's #1 is {cg_link(gm['top_gainer']['id'], gm['top_gainer'].get('name', gm['top_gainer']['id']))} "
+                   f"({str(gm['top_gainer'].get('symbol', '')).upper()}, "
+                   f"rank #{gm['top_gainer'].get('market_cap_rank')}) at "
+                   f"{fmt_pct(gm['top_gainer'].get('usd_24h_change'))}, "
+                   if gm.get("top_gainer") else "")
+                + f"median top-30 gainer "
+                  f"{fmt_pct(gm.get('median_top30_gainer_change'))}. "
+                  f"Solana's own top gainer moved "
+                  f"{fmt_pct(gm.get('solana_top_gainer_change'))}, and "
+                  f"{gm['solana_coins_in_global_top_gainers']} "
+                  f"Solana-ecosystem coin(s) made the global list — "
+                  f"{'Solana is where the action is today' if gm['solana_coins_in_global_top_gainers'] else 'the extreme action today is outside Solana'}."
+            )
+            lines.append("")
+        if sd:
+            lines.append(
+                f"**SOL leverage:** perpetual open interest "
+                f"{fmt_usd(sd['open_interest_usd'])} across {sd['venues']} "
+                f"venues; open-interest-weighted funding "
+                f"(from the {sd.get('funding_venues', sd['venues'])} venues "
+                f"reporting funding in consistent units) "
+                f"{sd['funding_rate'] * 100:+.4f}% per interval "
+                f"({sd['funding_annualized_pct']:+.1f}% annualized) — "
+                f"{sd['label']}. Funding shows which side leverage is "
+                f"paying to stay in the trade; crowded positioning is "
+                f"fuel for squeezes in the opposite direction."
+            )
+            lines.append("")
+
     # ---- Risks & methodology ------------------------------------------
-    lines.append("## 7. Risks & caveats")
+    risks_no = 8 if (trend or gm or sd) else 7
+    lines.append(f"## {risks_no}. Risks & caveats")
     lines.append("")
     lines.append(
         "- Thin-volume gainers can reverse fast; a % move is not a trend.\n"
@@ -238,13 +301,31 @@ def build_report(story, generated_at=None):
     lines.append("")
     lines.append("## Sources & methodology")
     lines.append("")
+    tier = story.get("data_tier", "public")
+    if tier == "pro":
+        cg_note = (
+            "Market data: CoinGecko Analyst API (pro-api.coingecko.com) — "
+            "`/global`, `/search/trending`, "
+            "`/coins/markets?category=solana-ecosystem`, "
+            "`/coins/categories`, `/coins/{id}`, "
+            "`/coins/{id}/market_chart?days=30`, plus Analyst-only "
+            "`/coins/top_gainers_losers`, `/global/market_cap_chart` and "
+            "`/derivatives`. Solana gainers/losers are still computed "
+            "client-side from the ecosystem snapshot, then benchmarked "
+            "against the whole-market list. "
+        )
+    else:
+        cg_note = (
+            "Market data: CoinGecko public API — "
+            "`/global`, `/search/trending`, "
+            "`/coins/markets?category=solana-ecosystem`, "
+            "`/coins/categories`, `/coins/{id}`, `/coins/{id}/market_chart` "
+            "(free public tier, no key; gainers/losers computed client-side "
+            "because `/coins/top_gainers_losers` is PRO-only). "
+        )
     lines.append(
         f"Generated {date_str} by PULSE (autonomous, no human edits). "
-        "Market data: CoinGecko public API — "
-        "`/global`, `/search/trending`, `/coins/markets?category=solana-ecosystem`, "
-        "`/coins/categories`, `/coins/{id}`, `/coins/{id}/market_chart` "
-        "(free public tier, no key; gainers/losers computed client-side because "
-        "`/coins/top_gainers_losers` is PRO-only). "
+        + cg_note +
         "On-chain facts: Solana mainnet RPC (`getAccountInfo` parsed, "
         "`getTokenSupply`). Thresholds: risk-on/off ±2% total-market-cap change; "
         "breadth ≥60% / ≤40%; volume-backed ≥10% volume/market-cap, thin <2%. "
@@ -282,6 +363,10 @@ def build_json(story, generated_at=None):
         ],
         "trending": story["trending"],
         "rotation": story["rotation"],
+        "data_tier": story.get("data_tier", "public"),
+        "market_trend_7d": story.get("market_trend_7d"),
+        "global_movers": story.get("global_movers"),
+        "sol_derivatives": story.get("sol_derivatives"),
         "spotlights": story["spotlights"],
         "takeaways": story["takeaways"],
     }

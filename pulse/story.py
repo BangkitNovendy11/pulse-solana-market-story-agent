@@ -20,6 +20,11 @@ Rules (all thresholds are documented in the report's methodology):
   * 7-day context: a spotlight token's 7d change vs its 24h change tells
     whether today is a reversal, a continuation, or a dead-cat bounce
     off a longer slide.
+  * Analyst lens (Pro key only, all optional): whole-market top movers
+    benchmark Solana's extremes against the market's; the 7-day total
+    market-cap trend says whether today's regime extends or reverses the
+    week; SOL perpetual funding (open-interest-weighted) shows which side
+    leverage is paying -- spot price alone cannot show that.
 """
 import statistics
 
@@ -86,8 +91,12 @@ def mover_quality(row):
     return "moderate volume"
 
 
-def analyze(global_data, trending, markets, categories):
-    """Build the full story dict from the four live data pulls."""
+def analyze(global_data, trending, markets, categories, pro=None):
+    """Build the full story dict from the live data pulls.
+
+    ``pro`` is an optional dict of Analyst-tier pulls (top_movers,
+    mcap_chart, derivatives); missing pieces simply omit their section.
+    """
     story = {}
 
     # ---- 1. Whole-market regime -------------------------------------
@@ -206,9 +215,105 @@ def analyze(global_data, trending, markets, categories):
     story["spotlight_ids"] = [m["id"] for m in gainers[:2]]
     story["spotlights"] = []
 
-    # ---- 7. Bottom line ----------------------------------------------
+    # ---- 7. Analyst lens (Pro-only data, each piece optional) -------
+    pro = pro or {}
+    story["market_trend_7d"] = _market_trend(pro.get("mcap_chart"))
+    story["global_movers"] = _global_movers(
+        pro.get("top_movers"), markets, story["gainers"])
+    story["sol_derivatives"] = _sol_derivatives(pro.get("derivatives"))
+
+    # ---- 8. Bottom line ----------------------------------------------
     story["takeaways"] = build_takeaways(story)
     return story
+
+
+def _market_trend(mcap_chart):
+    """7-day total-market-cap change from /global/market_cap_chart."""
+    points = [pt[1] for pt in (mcap_chart or {}).get("market_cap", [])
+              if len(pt) > 1 and pt[1]]
+    if len(points) < 2:
+        return None
+    chg = (points[-1] / points[0] - 1) * 100
+    return {
+        "start_usd": points[0],
+        "end_usd": points[-1],
+        "change_7d": chg,
+        "label": ("climbing" if chg >= 2 else
+                  "sliding" if chg <= -2 else "range-bound"),
+    }
+
+
+def _global_movers(top_movers, markets, solana_gainers):
+    """Benchmark Solana's extremes against the whole market's (PRO-only).
+
+    Whole-market top gainers are usually tiny caps moving triple digits;
+    the honest comparison is the median top-30 move and whether any
+    Solana-ecosystem coin made the global list at all.
+    """
+    if not top_movers:
+        return None
+    gainers = top_movers.get("top_gainers") or []
+    losers = top_movers.get("top_losers") or []
+    if not gainers and not losers:
+        return None
+    sol_ids = {m.get("id") for m in markets}
+    g_changes = [g["usd_24h_change"] for g in gainers
+                 if g.get("usd_24h_change") is not None]
+    sol_in_global = [g for g in gainers if g.get("id") in sol_ids]
+    top_sol = solana_gainers[0] if solana_gainers else None
+    return {
+        "top_gainer": gainers[0] if gainers else None,
+        "top_loser": losers[0] if losers else None,
+        "median_top30_gainer_change": (
+            statistics.median(g_changes) if g_changes else None),
+        "solana_coins_in_global_top_gainers": len(sol_in_global),
+        "solana_top_gainer_change": (
+            _change(top_sol) if top_sol else None),
+    }
+
+
+def _sol_derivatives(derivatives):
+    """SOL perpetual funding + open interest across venues (PRO-only).
+
+    Funding is open-interest-weighted so a tiny venue quoting an extreme
+    rate cannot dominate the read. Positive = longs pay shorts (crowded
+    long); negative = shorts pay longs (crowded short / hedging demand).
+
+    Data-quality trap (verified live 12 Dec 2026): CoinGecko's
+    /derivatives mixes funding units across venues -- Binance/OKX report
+    a fraction (-0.00025 = -0.025%), Gate/Bybit report percent (0.0053 =
+    0.0053%). Blending them raw invents a fake +0.2%/interval. Venues
+    whose |rate| exceeds 0.2%/interval are unit-suspect and excluded
+    from the funding read (their open interest still counts).
+    """
+    if not derivatives:
+        return None
+    perps = [d for d in derivatives
+             if d.get("coin_id") == "solana"
+             and d.get("contract_type") == "perpetual"
+             and d.get("funding_rate") is not None
+             and d.get("open_interest")]
+    if not perps:
+        return None
+    total_oi = sum(float(d["open_interest"]) for d in perps)
+    if not total_oi:
+        return None
+    plausible = [d for d in perps if abs(float(d["funding_rate"])) <= 0.002]
+    if not plausible:
+        return None
+    plausible_oi = sum(float(d["open_interest"]) for d in plausible)
+    weighted = sum(float(d["funding_rate"]) * float(d["open_interest"])
+                   for d in plausible) / plausible_oi
+    return {
+        "venues": len(perps),
+        "funding_venues": len(plausible),
+        "open_interest_usd": total_oi,
+        "funding_rate": weighted,          # per funding interval (8h)
+        "funding_annualized_pct": weighted * 3 * 365 * 100,
+        "label": ("longs paying shorts (crowded long)" if weighted > 0.0001
+                  else "shorts paying longs (crowded short)"
+                  if weighted < -0.0001 else "funding near neutral"),
+    }
 
 
 def build_takeaways(story):
@@ -259,6 +364,35 @@ def build_takeaways(story):
             f"Narrative rotation: {rot[0]['label']} leads Solana narratives "
             f"({fmt_pct(rot[0]['change_24h'])} market-cap change in 24h) while "
             f"{rot[-1]['label']} trails ({fmt_pct(rot[-1]['change_24h'])})."
+        )
+    trend = story.get("market_trend_7d")
+    if trend:
+        t.append(
+            f"7-day context (Analyst): total market cap is {trend['label']} "
+            f"over the week ({fmt_pct(trend['change_7d'])} in 7d) — today "
+            f"{'extends' if (trend['change_7d'] >= 0) == ((m['mcap_change_24h'] or 0) >= 0) else 'pushes against'} "
+            f"that trend."
+        )
+    gm = story.get("global_movers")
+    if gm and gm.get("top_gainer"):
+        g = gm["top_gainer"]
+        t.append(
+            f"Whole-market extremes (Analyst): top gainer {g.get('name')} "
+            f"({str(g.get('symbol', '')).upper()}, rank "
+            f"#{g.get('market_cap_rank')}) {fmt_pct(g.get('usd_24h_change'))} "
+            f"in 24h; median top-30 gainer "
+            f"{fmt_pct(gm.get('median_top30_gainer_change'))}. "
+            f"{gm['solana_coins_in_global_top_gainers']} Solana-ecosystem "
+            f"coin(s) made the global top-gainers list."
+        )
+    sd = story.get("sol_derivatives")
+    if sd:
+        t.append(
+            f"SOL leverage (Analyst): open interest "
+            f"{fmt_usd(sd['open_interest_usd'])} across {sd['venues']} perp "
+            f"venues, funding {sd['funding_rate'] * 100:+.4f}% per interval "
+            f"({sd['funding_annualized_pct']:+.1f}% annualized) — "
+            f"{sd['label']}."
         )
     if story["trending"]:
         names = ", ".join(

@@ -44,9 +44,20 @@ class PulseAgent:
         markets = self.cg.solana_markets()
         self._log("[gather] CoinGecko /coins/categories ...", verbose)
         categories = self.cg.categories()
+        # Analyst lens: Pro-only pulls, each optional. On lower tiers
+        # these return None and the report simply omits the section.
+        pro = {}
+        if self.cg.tier == "pro":
+            self._log("[gather] Analyst /coins/top_gainers_losers ...", verbose)
+            pro["top_movers"] = self.cg.top_gainers_losers()
+            self._log("[gather] Analyst /global/market_cap_chart (7d) ...", verbose)
+            pro["mcap_chart"] = self.cg.global_mcap_chart(days=7)
+            self._log("[gather] Analyst /derivatives ...", verbose)
+            pro["derivatives"] = self.cg.derivatives()
         self._log(f"[analyze] {len(markets)} Solana coins, "
                   f"{len(trending.get('coins', []))} trending", verbose)
-        story = analyze(global_data, trending, markets, categories)
+        story = analyze(global_data, trending, markets, categories, pro=pro)
+        story["data_tier"] = self.cg.tier
 
         # Spotlight deep-dives: detail + chart + on-chain cross-check.
         by_id = {m["id"]: m for m in markets}
@@ -57,10 +68,26 @@ class PulseAgent:
             md = detail.get("market_data", {}) or {}
             base["total_supply"] = md.get("total_supply")
             base["platforms"] = detail.get("platforms", {}) or {}
-            chart = self.cg.market_chart(coin_id, days=7) or {}
-            prices = [p[1] for p in chart.get("prices", []) if len(p) > 1]
-            if prices:
-                base["chart_7d"] = {"low": min(prices), "high": max(prices)}
+            # Analyst tier: pull 30 days once, derive the 7-day range
+            # from its tail and add where price sits in the 30-day range.
+            days = 30 if self.cg.tier == "pro" else 7
+            chart = self.cg.market_chart(coin_id, days=days) or {}
+            points = [(p[0], p[1]) for p in chart.get("prices", [])
+                      if len(p) > 1]
+            if points:
+                cutoff = points[-1][0] - 7 * 24 * 3600 * 1000
+                week = [v for ts, v in points if ts >= cutoff] or \
+                    [v for _, v in points]
+                base["chart_7d"] = {"low": min(week), "high": max(week)}
+                if days == 30:
+                    lo = min(v for _, v in points)
+                    hi = max(v for _, v in points)
+                    cur = base.get("current_price") or points[-1][1]
+                    base["chart_30d"] = {
+                        "low": lo, "high": hi,
+                        "position_pct": (
+                            (cur - lo) / (hi - lo) * 100 if hi > lo else None),
+                    }
             mint = (detail.get("platforms", {}) or {}).get("solana")
             base["mint"] = mint
             base["onchain"] = None

@@ -1,23 +1,37 @@
-"""CoinGecko public API client for PULSE.
+"""CoinGecko API client for PULSE (public, Demo and Analyst/Pro tiers).
 
-Works without a key (public tier); an optional demo/pro key via env raises
-limits. Every number PULSE reports from CoinGecko comes through this module,
-so each figure in a report is traceable to a live API response.
+Works without a key (public tier); an optional key via env raises limits
+and unlocks the Analyst lens. Every number PULSE reports from CoinGecko
+comes through this module, so each figure in a report is traceable to a
+live API response.
 
-Public-tier endpoints used (all verified live 11 Dec 2026):
+Tier routing matters: a Pro/Analyst key (``CG-...``) is REJECTED by the
+public host (HTTP 400, error_code 10010 -- "change your root URL ... to
+pro-api.coingecko.com"), so the base URL is chosen from the key type:
+  * no key / Demo key -> https://api.coingecko.com/api/v3
+  * Pro/Analyst key   -> https://pro-api.coingecko.com/api/v3
+
+Endpoints used on every tier (verified live 11 Dec 2026):
   /ping, /global, /search/trending, /coins/markets, /coins/categories,
   /coins/{id}, /coins/{id}/market_chart
 
-NOT used: /coins/top_gainers_losers — that endpoint is PRO-only, so PULSE
-computes gainers/losers itself by sorting the Solana-ecosystem markets
-snapshot by 24h change. That client-side computation is part of the insight.
+Analyst/Pro-only endpoints (verified live 12 Dec 2026 with the hackathon
+Analyst key; each degrades to None on lower tiers, never a crash):
+  /coins/top_gainers_losers  whole-market movers -- PULSE still computes
+                             Solana gainers/losers itself from the snapshot,
+                             then benchmarks them against the whole market
+  /global/market_cap_chart   7-day total-market-cap trend behind today's move
+  /derivatives               SOL perpetual funding + open interest (leverage
+                             sentiment the spot price alone cannot show)
 """
 import os
 import time
 
 import requests
 
-BASE_URL = "https://api.coingecko.com/api/v3"
+PUBLIC_BASE_URL = "https://api.coingecko.com/api/v3"
+PRO_BASE_URL = "https://pro-api.coingecko.com/api/v3"
+BASE_URL = PUBLIC_BASE_URL  # kept for backwards compatibility
 USER_AGENT = "PULSE-Solana-Market-Data-Story-Agent/1.0 (+https://github.com/BangkitNovendy11)"
 
 
@@ -25,9 +39,21 @@ class CoinGeckoError(Exception):
     pass
 
 
+def tier_for_key(api_key):
+    """'pro' for CG- keys, 'demo' for other keys, 'public' for no key."""
+    if not api_key:
+        return "public"
+    return "pro" if api_key.startswith("CG-") else "demo"
+
+
 class CoinGeckoClient:
-    def __init__(self, api_key=None, min_interval=2.0, timeout=25):
+    def __init__(self, api_key=None, min_interval=None, timeout=25):
         self.api_key = api_key or os.environ.get("COINGECKO_API_KEY", "")
+        self.tier = tier_for_key(self.api_key)
+        self.base_url = PRO_BASE_URL if self.tier == "pro" else PUBLIC_BASE_URL
+        # Analyst allows ~500 calls/min; the public tier needs real spacing.
+        if min_interval is None:
+            min_interval = 0.25 if self.tier == "pro" else 2.0
         self.min_interval = min_interval
         self.timeout = timeout
         self.rate_limited = False  # set True if any call hits HTTP 429
@@ -38,7 +64,7 @@ class CoinGeckoClient:
         if self.api_key:
             header = (
                 "x-cg-pro-api-key"
-                if self.api_key.startswith("CG-")
+                if self.tier == "pro"
                 else "x-cg-demo-api-key"
             )
             self.session.headers.update({header: self.api_key})
@@ -52,7 +78,7 @@ class CoinGeckoClient:
                 time.sleep(wait)
             try:
                 resp = self.session.get(
-                    BASE_URL + path, params=params or {}, timeout=self.timeout
+                    self.base_url + path, params=params or {}, timeout=self.timeout
                 )
             except requests.RequestException as exc:
                 if attempt == retries - 1:
@@ -128,3 +154,35 @@ class CoinGeckoClient:
             f"/coins/{coin_id}/market_chart",
             {"vs_currency": "usd", "days": days},
         )
+
+    # ---- Analyst/Pro-only (degrade to None on lower tiers) ----------
+
+    def _get_pro(self, path, params=None):
+        """Pro-only GET: None instead of raising when the tier lacks it."""
+        if self.tier != "pro":
+            return None
+        try:
+            return self._get(path, params)
+        except CoinGeckoError:
+            return None
+
+    def top_gainers_losers(self, duration="24h", top_coins=1000):
+        """Whole-market top gainers/losers (PRO-only).
+
+        PULSE benchmarks its own Solana movers against these: is Solana
+        leading the market's extremes today, or is the action elsewhere?
+        """
+        return self._get_pro(
+            "/coins/top_gainers_losers",
+            {"vs_currency": "usd", "duration": duration,
+             "top_coins": top_coins},
+        )
+
+    def global_mcap_chart(self, days=7):
+        """Total-market-cap history (PRO-only): the trend behind today."""
+        data = self._get_pro("/global/market_cap_chart", {"days": days})
+        return (data or {}).get("market_cap_chart")
+
+    def derivatives(self):
+        """Derivatives tickers (PRO-only): funding + open interest."""
+        return self._get_pro("/derivatives")
